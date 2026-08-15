@@ -1,19 +1,6 @@
 const { supabase } = require('../config/db');
 const { generateInsights } = require('../services/geminiService');
 
-// Utility function to calculate distance in km using Haversine formula
-function calculateDistance(lat1, lon1, lat2, lon2) {
-    const R = 6371; // Radius of the earth in km
-    const dLat = (lat2 - lat1) * Math.PI / 180;
-    const dLon = (lon2 - lon1) * Math.PI / 180;
-    const a = 
-        Math.sin(dLat/2) * Math.sin(dLat/2) +
-        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
-        Math.sin(dLon/2) * Math.sin(dLon/2); 
-    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)); 
-    return R * c; // Distance in km
-}
-
 exports.getLocationData = async (req, res) => {
     const { lat, lng } = req.query;
 
@@ -25,31 +12,34 @@ exports.getLocationData = async (req, res) => {
         const targetLat = parseFloat(lat);
         const targetLng = parseFloat(lng);
 
-        // Fetch all regions from the database
-        // For a prototype, fetching all is fine. For production, use PostGIS spatial query.
-        const { data: regions, error } = await supabase
-            .from('unified_ocean_data')
-            .select('*');
+        // Call the incredibly fast PostGIS RPC function we created in Supabase
+        const { data: nearestRegions, error } = await supabase.rpc('find_nearest_ocean_data', {
+            user_lat: targetLat,
+            user_lng: targetLng
+        });
 
         if (error) throw error;
-        if (!regions || regions.length === 0) {
+        
+        if (!nearestRegions || nearestRegions.length === 0) {
             return res.status(404).json({ message: 'No ocean data available.' });
         }
 
-        // Find the nearest region within its radius
-        let nearestRegion = null;
-        let minDistance = Infinity;
+        const nearestRegion = nearestRegions[0];
 
-        for (const region of regions) {
-            const distance = calculateDistance(targetLat, targetLng, parseFloat(region.center_lat), parseFloat(region.center_lng));
-            if (distance < minDistance && distance <= region.radius_km) {
-                minDistance = distance;
-                nearestRegion = region;
+        // Clean up the double-encoded JSON strings from the database 
+        // so the frontend receives beautiful, structured JSON arrays instead of ugly text.
+        try {
+            if (typeof nearestRegion.marine_species === 'string') {
+                nearestRegion.marine_species = JSON.parse(nearestRegion.marine_species);
             }
-        }
-
-        if (!nearestRegion) {
-            return res.status(404).json({ message: 'No tracked ocean region within radius of this coordinate.' });
+            if (typeof nearestRegion.fisheries_data === 'string') {
+                nearestRegion.fisheries_data = JSON.parse(nearestRegion.fisheries_data);
+            }
+            if (typeof nearestRegion.edna_samples === 'string') {
+                nearestRegion.edna_samples = JSON.parse(nearestRegion.edna_samples);
+            }
+        } catch (e) {
+            console.error("Error parsing JSON fields:", e);
         }
 
         // Generate AI insights for this specific region
@@ -60,12 +50,11 @@ exports.getLocationData = async (req, res) => {
 
         res.json({
             success: true,
-            distance_km: Math.round(minDistance),
             data: nearestRegion
         });
 
     } catch (err) {
-        console.error('Error fetching location data:', err);
+        console.error('Error fetching location data using PostGIS:', err);
         res.status(500).json({ error: 'Internal Server Error' });
     }
 };
