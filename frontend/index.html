@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocean Insight | Unified Oceanographic, Fisheries & Biodiversity Platform</title>
+    <meta name="description" content="AI-Driven Unified Data Platform for Oceanographic, Fisheries and Molecular Biodiversity Insights. Smart India Hackathon Project.">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Home Specific Modules */
+
+        /* Feature Cards Visual Upgrade */
+        .feature-card-img {
+            width: 100%;
+            height: 180px;
+            border-radius: var(--radius-md);
+            object-fit: cover;
+            margin-bottom: 18px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Depth Visualizer */
+        .depth-section {
+            background: linear-gradient(180deg, var(--navy-dark) 0%, #03131D 50%, #010B11 100%);
+            border: 1px solid var(--border-accent);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            margin-top: 40px;
+        }
+
+        .depth-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .depth-visual-column {
+            background: linear-gradient(180deg, #00A896 0%, #0077B6 20%, #061E29 60%, #020B10 100%);
+            border-radius: var(--radius-md);
+            padding: 25px;
+            border: 1px solid var(--glass-border);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.6);
+        }
+
+        .depth-zone {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            margin-bottom: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            border-radius: var(--radius-sm);
+            border-left: 4px solid var(--ocean-cyan);
+            transition: var(--transition);
+        }
+
+        .depth-zone:hover {
+            background: rgba(0, 180, 216, 0.15);
+            transform: translateX(6px);
+        }
+
+        .depth-zone-info h4 {
+            font-size: 1.05rem;
+            color: var(--text-heading);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .depth-zone-info p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .depth-meter {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            color: var(--ocean-cyan);
+            background: rgba(0, 0, 0, 0.4);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* AI Interactive Section */
+        .ai-preview-box {
+            background: var(--navy-card);
+            border: 1px solid var(--border-accent);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .ai-prompt-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            background: rgba(0, 180, 216, 0.08);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-heading);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .ai-prompt-btn:hover {
+            background: rgba(0, 180, 216, 0.2);
+            border-color: var(--ocean-cyan);
+            transform: translateX(4px);
+        }
+
+        .ai-response-display {
+            background: rgba(4, 18, 26, 0.9);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            min-height: 140px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">🌊</div>
+                Ocean <span>Insight</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="pages/dashboard.html">Dashboard</a></li>
+                <li><a href="pages/ocean.html">Ocean</a></li>
+                <li><a href="pages/fisheries.html">Fisheries</a></li>
+                <li><a href="pages/biodiversity.html">Biodiversity</a></li>
+                <li><a href="pages/map.html">Map</a></li>
+                <li><a href="pages/ai-assistant.html">AI Insights</a></li>
+                <li><a href="pages/map.html" class="nav-cta">Explore Map</a></li>
+            </ul>
+
+            <button class="mobile-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero-section">
+        <video id="heroVideo" class="hero-bg-video" autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1920&q=80">
+            <source src="assets/videos/ocean-life.mp4" type="video/mp4">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-underwater-view-of-a-coral-reef-41555-large.mp4" type="video/mp4">
+            <source src="https://cdn.coverr.co/videos/coverr-underwater-ocean-life-5312/1080p.mp4" type="video/mp4">
+        </video>
+        <div class="hero-bg-overlay"></div>
+        <canvas id="oceanParticlesCanvas" class="hero-particles-canvas"></canvas>
+
+        <div class="container hero-wrapper">
+            <div class="hero-grid">
+                
+                <!-- Left Main Content Column -->
+                <div class="hero-content-col">
+                    <div class="hero-badge-tag">
+                        <span class="radar-dot"></span>
+                        AI-POWERED MARINE INTELLIGENCE
+                    </div>
+
+                    <h1 class="hero-heading">
+                        Understand the Ocean.<br>
+                        <span class="cyan-gradient-text">Discover Its Life.</span><br>
+                        Protect the Future.
+                    </h1>
+
+                    <p class="hero-subparagraph">
+                        Explore marine ecosystems, biodiversity, fisheries and ocean intelligence through one unified platform.
+                    </p>
+
+                    <div class="hero-btn-group">
+                        <a href="pages/ocean.html" class="btn-glass-primary">
+                            🌊 Explore Ocean
+                        </a>
+                        <a href="pages/biodiversity.html" class="btn-glass-secondary">
+                            🧬 Discover Marine Life
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Side Floating Telemetry Cards Column -->
+                <div class="telemetry-column">
+                    
+                    <!-- Card 1: Ocean Temperature -->
+                    <div class="glass-telemetry-card">
+                        <div class="card-header-row">
+                            <div class="card-title-group">
+                                <div class="card-icon-badge">🌡️</div>
+                                <span class="card-label">Ocean Temperature</span>
+                            </div>
+                            <span class="card-status-pill cyan">+0.3°C Anomaly</span>
+                        </div>
+                        <div class="card-body-row">
+                            <span class="card-value">27.4 °C</span>
+                            <span class="card-subtext">Arabian Sea Surface</span>
+                        </div>
+                        <div class="mini-bar-track">
+                            <div class="mini-bar-fill" style="width: 78%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Dissolved Oxygen -->
+                    <div class="glass-telemetry-card">
+                        <div class="card-header-row">
+                            <div class="card-title-group">
+                                <div class="card-icon-badge">🫧</div>
+                                <span class="card-label">Dissolved Oxygen</span>
+                            </div>
+                            <span class="card-status-pill">Optimal Level</span>
+                        </div>
+                        <div class="card-body-row">
+                            <span class="card-value">6.8 mg/L</span>
+                            <span class="card-subtext">Subsurface Zone</span>
+                        </div>
+                        <div class="mini-bar-track">
+                            <div class="mini-bar-fill" style="width: 85%; background: linear-gradient(90deg, #0077B6, #02C39A);"></div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Biodiversity Index -->
+                    <div class="glass-telemetry-card">
+                        <div class="card-header-row">
+                            <div class="card-title-group">
+                                <div class="card-icon-badge">🧬</div>
+                                <span class="card-label">Biodiversity</span>
+                            </div>
+                            <span class="card-status-pill cyan">eDNA Monitored</span>
+                        </div>
+                        <div class="card-body-row">
+                            <span class="card-value">1,248</span>
+                            <span class="card-subtext">Cataloged Species</span>
+                        </div>
+                        <div class="mini-bar-track">
+                            <div class="mini-bar-fill" style="width: 92%; background: linear-gradient(90deg, #00E5FF, #00A896);"></div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Fisheries Intelligence -->
+                    <div class="glass-telemetry-card">
+                        <div class="card-header-row">
+                            <div class="card-title-group">
+                                <div class="card-icon-badge">🐟</div>
+                                <span class="card-label">Fisheries</span>
+                            </div>
+                            <span class="card-status-pill">PFZ Active</span>
+                        </div>
+                        <div class="card-body-row">
+                            <span class="card-value">High Biomass</span>
+                            <span class="card-subtext">Depth 20m - 80m</span>
+                        </div>
+                        <div class="mini-bar-track">
+                            <div class="mini-bar-fill" style="width: 88%; background: linear-gradient(90deg, #00A896, #00E5FF);"></div>
+                        </div>
+                    </div>
+
+                    <!-- Card 5: Ocean Health -->
+                    <div class="glass-telemetry-card">
+                        <div class="card-header-row">
+                            <div class="card-title-group">
+                                <div class="card-icon-badge">🛡️</div>
+                                <span class="card-label">Ocean Health</span>
+                            </div>
+                            <span class="card-status-pill">94.2% Status</span>
+                        </div>
+                        <div class="card-body-row">
+                            <span class="card-value">Good</span>
+                            <span class="card-subtext">Ecosystem Vitality</span>
+                        </div>
+                        <div class="mini-bar-track">
+                            <div class="mini-bar-fill" style="width: 94%; background: linear-gradient(90deg, #02C39A, #00E5FF);"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= LIVE SNAPSHOT ================= -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="badge">Live Ocean Snapshot</div>
+                <h2 class="section-title">Oceanic Indicators at a Glance</h2>
+                <p class="section-subtitle">Real-time parameters and observation counts aggregated across Indian Ocean observation stations.</p>
+            </div>
+
+            <div class="grid grid-3">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <span class="stat-icon">🌡️</span>
+                        <span class="stat-trend up">+0.3°C vs avg</span>
+                    </div>
+                    <div class="stat-value" id="stat-temp">27.4 °C</div>
+                    <div class="stat-label">Avg Sea Surface Temperature</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <span class="stat-icon">🧂</span>
+                        <span class="stat-trend neutral">Stable</span>
+                    </div>
+                    <div class="stat-value" id="stat-salinity">35.2 PSU</div>
+                    <div class="stat-label">Average Salinity Level</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <span class="stat-icon">🐟</span>
+                        <span class="stat-trend up">1,248 Recorded</span>
+                    </div>
+                    <div class="stat-value" id="stat-species">1,248</div>
+                    <div class="stat-label">Cataloged Marine Species</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <span class="stat-icon">📍</span>
+                        <span class="stat-trend up">Active</span>
+                    </div>
+                    <div class="stat-value" id="stat-stations">42</div>
+                    <div class="stat-label">Ocean Monitoring Stations</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <span class="stat-icon">🧬</span>
+                        <span class="stat-trend up">5,632 Samples</span>
+                    </div>
+                    <div class="stat-value" id="stat-samples">5,632</div>
+                    <div class="stat-label">eDNA & Molecular Sequences</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <span class="stat-icon">🌊</span>
+                        <span class="stat-trend neutral">Max 11.0 km</span>
+                    </div>
+                    <div class="stat-value" id="stat-depth">11,034 m</div>
+                    <div class="stat-label">Maximum Sounding Depth</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= EXPLORE MODULES ================= -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="badge">Explore Modules</div>
+                <h2 class="section-title">Unified Ocean Intelligence Pillars</h2>
+                <p class="section-subtitle">Multi-dimensional exploration combining physical oceanography, marine ecosystems, molecular genetics, and artificial intelligence.</p>
+            </div>
+
+            <div class="grid grid-3">
+                <div class="card">
+                    <img src="assets/images/ocean/ocean.jpg" alt="Ocean Intelligence" class="feature-card-img" onerror="this.src='https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=600&q=80'">
+                    <h3>🌊 Ocean Intelligence</h3>
+                    <p style="margin: 10px 0 15px; color: var(--text-muted);">Explore sea surface temperature gradients, salinity profiles, wave heights, and thermocline depth dynamics.</p>
+                    <a href="pages/ocean.html" style="font-weight: 600;">Explore Ocean Data →</a>
+                </div>
+
+                <div class="card">
+                    <img src="assets/images/fish/fish.jpg" alt="Fisheries Insights" class="feature-card-img" onerror="this.src='https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80'">
+                    <h3>🐟 Fisheries Insights</h3>
+                    <p style="margin: 10px 0 15px; color: var(--text-muted);">Identify potential fishing zones (PFZ), commercial species catch distribution, and sustainable catch limits.</p>
+                    <a href="pages/fisheries.html" style="font-weight: 600;">Explore Fisheries →</a>
+                </div>
+
+                <div class="card">
+                    <img src="assets/images/biodiversity/dna.jpg" alt="Marine Biodiversity" class="feature-card-img" onerror="this.src='https://images.unsplash.com/photo-1582967788606-a171c1080cb0?auto=format&fit=crop&w=600&q=80'">
+                    <h3>🧬 Molecular Biodiversity</h3>
+                    <p style="margin: 10px 0 15px; color: var(--text-muted);">Analyze environmental DNA (eDNA) sequences, marine species taxonomy, and coral reef health indicators.</p>
+                    <a href="pages/biodiversity.html" style="font-weight: 600;">Explore Biodiversity →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= OCEAN DEPTH EXPLORER ================= -->
+    <section class="section">
+        <div class="container">
+            <div class="depth-section">
+                <div class="depth-grid">
+                    <div>
+                        <div class="badge">Ocean Depth Explorer</div>
+                        <h2 style="font-size: 2.4rem; margin: 15px 0;">Life & Physics Across Ocean Depths</h2>
+                        <p style="color: var(--text-primary); margin-bottom: 25px;">As depth increases, solar radiation fades, pressure builds exponentially, and temperature plummets. Discover biological adaptation from surface sunlight down to abyssal trenches.</p>
+                        <a href="pages/ocean.html" class="btn btn-primary">Launch Depth Simulator</a>
+                    </div>
+
+                    <div class="depth-visual-column">
+                        <div class="depth-zone">
+                            <div class="depth-zone-info">
+                                <h4>☀️ Epipelagic Zone (Sunlight)</h4>
+                                <p>Tuna, Dolphins, Coral Reefs, Phytoplankton</p>
+                            </div>
+                            <span class="depth-meter">0 - 200 m</span>
+                        </div>
+
+                        <div class="depth-zone">
+                            <div class="depth-zone-info">
+                                <h4>🌤️ Mesopelagic Zone (Twilight)</h4>
+                                <p>Squid, Lanternfish, Viperfish</p>
+                            </div>
+                            <span class="depth-meter">200 - 1,000 m</span>
+                        </div>
+
+                        <div class="depth-zone">
+                            <div class="depth-zone-info">
+                                <h4>🌑 Bathypelagic Zone (Midnight)</h4>
+                                <p>Anglerfish, Gulper Eel, Bioluminescent organisms</p>
+                            </div>
+                            <span class="depth-meter">1,000 - 4,000 m</span>
+                        </div>
+
+                        <div class="depth-zone">
+                            <div class="depth-zone-info">
+                                <h4>🦑 Abyssopelagic Zone (Abyss)</h4>
+                                <p>Deep sea sea cucumbers, Tripod fish</p>
+                            </div>
+                            <span class="depth-meter">4,000 - 6,000 m</span>
+                        </div>
+
+                        <div class="depth-zone">
+                            <div class="depth-zone-info">
+                                <h4>🌋 Hadal Zone (Trenches)</h4>
+                                <p>Amphipods, Hydrothermal vent microbes</p>
+                            </div>
+                            <span class="depth-meter">> 6,000 m</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= AI INSIGHTS PREVIEW ================= -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="badge">🤖 AI Intelligence Preview</div>
+                <h2 class="section-title">Ask the Ocean Assistant</h2>
+                <p class="section-subtitle">Synthesize multi-modal oceanographic datasets into actionable conversational insights.</p>
+            </div>
+
+            <div class="grid grid-2" style="align-items: center;">
+                <div>
+                    <h3 style="font-size: 1.8rem; margin-bottom: 15px;">Sample AI Queries</h3>
+                    <p style="margin-bottom: 25px; color: var(--text-muted);">Click any sample question below to test the AI synthesis engine preview:</p>
+                    
+                    <button class="ai-prompt-btn" onclick="updateAiPreview(1)">
+                        🔍 "Which regions exhibit the highest marine biodiversity?"
+                    </button>
+                    <button class="ai-prompt-btn" onclick="updateAiPreview(2)">
+                        📈 "How is sea surface temperature changing in the Arabian Sea?"
+                    </button>
+                    <button class="ai-prompt-btn" onclick="updateAiPreview(3)">
+                        🐟 "What commercial fish species are abundant near Lakshadweep?"
+                    </button>
+                </div>
+
+                <div class="ai-preview-box">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                        <span style="font-size: 1.4rem;">🤖</span>
+                        <h4 style="color: var(--ocean-cyan);">Ocean Insight AI Assistant</h4>
+                    </div>
+                    <div class="ai-response-display" id="aiResponse">
+                        Select a sample question on the left to inspect simulated AI synthesis response...
+                    </div>
+                    <div style="margin-top: 15px; text-align: right;">
+                        <a href="pages/ai-assistant.html" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.88rem;">Open Full AI Studio →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">🌊</div>
+                        Ocean <span>Insight</span>
+                    </a>
+                    <p>AI-Driven Unified Data Platform for Oceanographic, Fisheries and Molecular Biodiversity Insights.</p>
+                    <p style="margin-top: 10px; font-weight: 600; color: var(--ocean-cyan);">Smart India Hackathon Project Prototype</p>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="pages/dashboard.html">Dashboard</a></li>
+                        <li><a href="pages/ocean.html">Oceanography</a></li>
+                        <li><a href="pages/fisheries.html">Fisheries</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Modules</h4>
+                    <ul class="footer-links">
+                        <li><a href="pages/biodiversity.html">Biodiversity</a></li>
+                        <li><a href="pages/map.html">Interactive Map</a></li>
+                        <li><a href="pages/ai-assistant.html">AI Assistant</a></li>
+                        <li><a href="pages/simulator.html">Depth Simulator</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Project Info</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">
+                        Developed for SIH Hackathon.<br>
+                        Unified Ocean Intelligence Portal.<br>
+                        Built with HTML, CSS, JavaScript, Leaflet & Chart.js.
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>&copy; 2026 Ocean Insight. All rights reserved.</div>
+                <div>Smart India Hackathon Frontend System</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        // Live Backend Data Fetcher for Home Snapshot
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                if (window.OceanApi) {
+                    // 1. Fetch Ocean Summary
+                    const fallbackSummary = { avg_temp: 27.4, avg_salinity: 35.2, total_stations: 7 };
+                    const { summary } = await window.OceanApi.getOceanSummary(fallbackSummary);
+                    if (summary) {
+                        const tempEl = document.getElementById('stat-temp');
+                        const salEl = document.getElementById('stat-salinity');
+                        const stationsEl = document.getElementById('stat-stations');
+
+                        if (tempEl && summary.avg_temp) tempEl.innerText = `${parseFloat(summary.avg_temp).toFixed(1)} °C`;
+                        if (salEl && (summary.avg_salinity || summary.salinity)) {
+                            const s = summary.avg_salinity || summary.salinity;
+                            salEl.innerText = `${parseFloat(s).toFixed(1)} PSU`;
+                        }
+                        if (stationsEl && summary.total_stations) {
+                            stationsEl.innerText = summary.total_stations;
+                        }
+                    }
+
+                    // 2. Fetch Species & Biodiversity counts
+                    const [speciesRes, bioRes] = await Promise.all([
+                        window.OceanApi.getSpecies([]),
+                        window.OceanApi.getBiodiversity([])
+                    ]);
+
+                    if (speciesRes && speciesRes.data && speciesRes.data.length > 0) {
+                        const speciesEl = document.getElementById('stat-species');
+                        if (speciesEl) speciesEl.innerText = speciesRes.data.length;
+                    }
+                    if (bioRes && bioRes.data && bioRes.data.length > 0) {
+                        const samplesEl = document.getElementById('stat-samples');
+                        if (samplesEl) samplesEl.innerText = bioRes.data.length;
+                    }
+                }
+            } catch (err) {
+                console.warn('[Home Snapshot] API notice:', err.message);
+            }
+        });
+
+        // AI Synthesis Preview querying backend API
+        async function updateAiPreview(id) {
+            const display = document.getElementById('aiResponse');
+            if (!display) return;
+            display.style.opacity = '0.5';
+            display.innerHTML = '<span style="color: var(--ocean-cyan);"><span class="radar-dot" style="display:inline-block; margin-right:6px;"></span> Querying OceanHub AI telemetry backend...</span>';
+
+            try {
+                if (window.OceanApi) {
+                    const data = await window.OceanApi.queryAi(null, id);
+                    if (data && data.response) {
+                        display.innerHTML = data.response;
+                        display.style.opacity = '1';
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.warn('[Home AI Preview] Notice:', e.message);
+            }
+
+            // Fallback response if offline
+            const fallbackResponses = {
+                1: "<strong>AI Insight:</strong> High marine biodiversity hotspots are concentrated around the <strong>Lakshadweep Coral Reefs</strong> and <strong>Gulf of Mannar</strong>.",
+                2: "<strong>AI Insight:</strong> Sea Surface Temperature (SST) in the Eastern Arabian Sea shows a <strong>+0.3°C warming anomaly</strong> over the past 30 days.",
+                3: "<strong>AI Insight:</strong> Dominant commercial species observed near Lakshadweep include <em>Skipjack Tuna (Katsuwonus pelamis)</em> and <em>Yellowfin Tuna</em>."
+            };
+            display.innerHTML = fallbackResponses[id] || "AI Synthesis completed.";
+            display.style.opacity = '1';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fisheries Insights & Stock Management | Ocean Insight</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .species-card {
+            background: var(--navy-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            transition: var(--transition);
+        }
+
+        .species-card:hover {
+            border-color: var(--ocean-cyan);
+            transform: translateY(-4px);
+        }
+
+        .status-badge {
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .status-abundant { background: rgba(2, 195, 154, 0.15); color: var(--aqua-glow); }
+        .status-vulnerable { background: rgba(255, 183, 3, 0.15); color: #FFB703; }
+        .status-protected { background: rgba(239, 71, 111, 0.15); color: #EF476F; }
+    </style>
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🌊</div>
+                Ocean <span>Insight</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="ocean.html">Ocean</a></li>
+                <li><a href="fisheries.html" class="active">Fisheries</a></li>
+                <li><a href="biodiversity.html">Biodiversity</a></li>
+                <li><a href="map.html">Map</a></li>
+                <li><a href="ai-assistant.html">AI Insights</a></li>
+                <li><a href="map.html" class="nav-cta">Explore Map</a></li>
+            </ul>
+
+            <button class="mobile-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ================= FISHERIES PAGE CONTENT ================= -->
+    <main class="section">
+        <div class="container">
+            
+            <div class="section-header">
+                <div class="badge">Fisheries & Marine Stock Analytics</div>
+                <h2 class="section-title">Commercial Fisheries & PFZ Advisory</h2>
+                <p class="section-subtitle">Catch volume trends, potential fishing zone advisories, and species stock health management.</p>
+            </div>
+
+            <!-- Fisheries KPI Stats -->
+            <div class="grid grid-4" style="margin-bottom: 35px;">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <span class="stat-icon">🐟</span>
+                        <span class="stat-trend up">+4.2% YOY</span>
+                    </div>
+                    <div class="stat-value">15,800 T</div>
+                    <div class="stat-label">Q2 Catch Volume (Metric Tons)</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <span class="stat-icon">📍</span>
+                        <span class="stat-trend up">18 Active</span>
+                    </div>
+                    <div class="stat-value">18 Zones</div>
+                    <div class="stat-label">Potential Fishing Zones (PFZ)</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <span class="stat-icon">🏷️</span>
+                        <span class="stat-trend neutral">45 Species</span>
+                    </div>
+                    <div class="stat-value">45 Species</div>
+                    <div class="stat-label">Commercial Species Tracked</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <span class="stat-icon">🌿</span>
+                        <span class="stat-trend up">Grade A</span>
+                    </div>
+                    <div class="stat-value">8.4 / 10</div>
+                    <div class="stat-label">Sustainable Stock Index</div>
+                </div>
+            </div>
+
+            <!-- Filter Controls & Search -->
+            <div class="card" style="margin-bottom: 35px; padding: 20px;">
+                <div style="display: flex; gap: 15px; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+                    <input type="text" id="speciesSearch" class="search-input" style="width: 300px;" placeholder="Search marine species name..." onkeyup="filterSpeciesGrid()">
+                    
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;" onclick="filterStatus('all')">All Species</button>
+                        <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;" onclick="filterStatus('abundant')">Abundant</button>
+                        <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;" onclick="filterStatus('vulnerable')">Vulnerable</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Species Card Grid -->
+            <div class="grid grid-3" id="speciesGrid" style="margin-bottom: 40px;">
+                <!-- Dynamically populated by fisheries.js -->
+            </div>
+
+            <!-- Catch Trend Chart -->
+            <div class="card" style="padding: 30px;">
+                <h3 style="font-size: 1.4rem; margin-bottom: 20px;">📊 Regional Commercial Catch Volume Trends</h3>
+                <div style="height: 320px;">
+                    <canvas id="fisheriesCatchChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <div>&copy; 2026 Ocean Insight | Smart India Hackathon Prototype</div>
+                <div>Fisheries Intelligence Module</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/fisheries.js"></script>
+</body>
+</html>

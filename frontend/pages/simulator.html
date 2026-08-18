@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocean Climate Impact Simulator | Ocean Insight</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .sim-container {
+            background: var(--navy-card);
+            border: 1px solid var(--border-accent);
+            border-radius: var(--radius-lg);
+            padding: 35px;
+            margin-top: 30px;
+        }
+
+        .sim-control-group {
+            margin-bottom: 25px;
+        }
+
+        .sim-control-group label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-heading);
+        }
+
+        .sim-slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: var(--navy-dark);
+            outline: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🌊</div>
+                Ocean <span>Insight</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="ocean.html">Ocean</a></li>
+                <li><a href="fisheries.html">Fisheries</a></li>
+                <li><a href="biodiversity.html">Biodiversity</a></li>
+                <li><a href="map.html">Map</a></li>
+                <li><a href="ai-assistant.html">AI Insights</a></li>
+                <li><a href="map.html" class="nav-cta">Explore Map</a></li>
+            </ul>
+
+            <button class="mobile-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ================= SIMULATOR CONTENT ================= -->
+    <main class="section">
+        <div class="container">
+            
+            <div class="section-header">
+                <div class="badge">Ecosystem Modeling</div>
+                <h2 class="section-title">Ocean Climate & Warming Impact Simulator</h2>
+                <p class="section-subtitle">Predictive ecosystem modeling simulating sea surface temperature rise, ocean acidification, and coral bleaching risk.</p>
+            </div>
+
+            <div class="sim-container">
+                <div class="grid grid-2" style="gap: 40px; align-items: center;">
+                    <div>
+                        <h3 style="font-size: 1.5rem; margin-bottom: 20px;">Adjust Environmental Drivers</h3>
+                        
+                        <div class="sim-control-group">
+                            <label>
+                                <span>🌡️ Sea Temperature Rise Anomaly</span>
+                                <span style="color: var(--ocean-cyan);" id="tempRiseVal">+1.5 °C</span>
+                            </label>
+                            <input type="range" id="tempRiseSlider" min="0" max="4.0" step="0.1" value="1.5" class="sim-slider" oninput="updateEcosystemSim()">
+                        </div>
+
+                        <div class="sim-control-group">
+                            <label>
+                                <span>🧪 Ocean Acidification (pH Drop)</span>
+                                <span style="color: var(--ocean-cyan);" id="phDropVal">-0.2 pH</span>
+                            </label>
+                            <input type="range" id="phDropSlider" min="0" max="0.5" step="0.05" value="0.2" class="sim-slider" oninput="updateEcosystemSim()">
+                        </div>
+                    </div>
+
+                    <div class="card" style="padding: 25px; background: rgba(4, 18, 26, 0.9);">
+                        <h3 style="font-size: 1.3rem; margin-bottom: 15px; color: var(--ocean-cyan);">Projected Marine Impact</h3>
+                        <div style="display: flex; flex-direction: column; gap: 15px;">
+                            <div>
+                                <div style="font-size: 0.88rem; color: var(--text-muted);">Coral Bleaching Mortality Risk</div>
+                                <div style="font-size: 2rem; font-family: 'Outfit', sans-serif; font-weight: 700; color: #EF476F;" id="bleachingResult">45 % Risk</div>
+                            </div>
+
+                            <div>
+                                <div style="font-size: 0.88rem; color: var(--text-muted);">Commercial Fish Biomass Shift</div>
+                                <div style="font-size: 2rem; font-family: 'Outfit', sans-serif; font-weight: 700; color: #FFB703;" id="biomassResult">-18 % Decline</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <div>&copy; 2026 Ocean Insight | Smart India Hackathon Prototype</div>
+                <div>Ecosystem Modeling Engine</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/simulator.js"></script>
+</body>
+</html>

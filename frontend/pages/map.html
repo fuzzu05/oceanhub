@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Ocean Data Explorer | Ocean Insight</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/map.css">
+    <!-- Leaflet CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🌊</div>
+                Ocean <span>Insight</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="ocean.html">Ocean</a></li>
+                <li><a href="fisheries.html">Fisheries</a></li>
+                <li><a href="biodiversity.html">Biodiversity</a></li>
+                <li><a href="map.html" class="active">Map</a></li>
+                <li><a href="ai-assistant.html">AI Insights</a></li>
+                <li><a href="map.html" class="nav-cta">Explore Map</a></li>
+            </ul>
+
+            <button class="mobile-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ================= MAP LAYOUT ================= -->
+    <main class="container">
+        <div class="map-page-layout">
+            
+            <!-- Map Filter Sidebar -->
+            <aside class="map-sidebar">
+                <div>
+                    <div class="badge">Spatial Explorer</div>
+                    <h2 style="font-size: 1.6rem; margin-top: 8px;">Map Controls</h2>
+                    <p style="color: var(--text-muted); font-size: 0.88rem;">Filter offshore telemetry buoys, fishing zones, and eDNA hotspots.</p>
+                </div>
+
+                <div class="filter-group">
+                    <label for="mapDataType">Data Layer Type</label>
+                    <select id="mapDataType" class="filter-control" onchange="applyMapFilters()">
+                        <option value="all">All Layers (Stations & Hotspots)</option>
+                        <option value="oceanic">Oceanographic Buoys</option>
+                        <option value="fisheries">Fisheries Zones (PFZ)</option>
+                        <option value="biodiversity">Biodiversity Hotspots</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="mapParameter">Telemetry Parameter</label>
+                    <select id="mapParameter" class="filter-control" onchange="applyMapFilters()">
+                        <option value="all">All Parameters</option>
+                        <option value="temp">Sea Surface Temperature</option>
+                        <option value="salinity">Salinity Levels</option>
+                        <option value="species">Species Abundance</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="mapSearchInput">Locate Station / Region</label>
+                    <input type="text" id="mapSearchInput" class="filter-control" placeholder="Type station name (e.g. Goa)..." onkeyup="searchMapLocation()">
+                </div>
+
+                <!-- Map Legend -->
+                <div class="map-legend">
+                    <h4 style="color: var(--text-heading); margin-bottom: 10px;">Map Legend</h4>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: #00B4D8;"></div>
+                        <span>Oceanographic Station (Buoy)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: #02C39A;"></div>
+                        <span>Fisheries Zone (PFZ)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: #7209B7;"></div>
+                        <span>Biodiversity Coral Hotspot</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary" onclick="resetMapZoom()" style="width: 100%;">
+                    🎯 Reset Center (Indian Ocean)
+                </button>
+            </aside>
+
+            <!-- Map View Container -->
+            <div class="map-container-card">
+                <div id="oceanMap"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <div>&copy; 2026 Ocean Insight | Smart India Hackathon Prototype</div>
+                <div>Interactive GIS & Leaflet Mapping Engine</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/map.js"></script>
+</body>
+</html>

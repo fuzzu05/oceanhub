@@ -1,0 +1,136 @@
+/* =====================================================
+   OCEAN INSIGHT - DASHBOARD SPECIFIC STYLES
+   ===================================================== */
+
+.dashboard-page {
+    padding: 40px 0 80px;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.dashboard-title h1 {
+    font-size: 2.2rem;
+    margin-bottom: 6px;
+}
+
+.dashboard-title p {
+    color: var(--text-muted);
+}
+
+/* Control Filter Bar */
+.filter-bar {
+    background: var(--navy-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    margin-bottom: 30px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 180px;
+}
+
+.filter-group label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.filter-control {
+    background: rgba(4, 18, 26, 0.8);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-heading);
+    padding: 10px 14px;
+    font-size: 0.92rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+.filter-control:focus {
+    border-color: var(--ocean-cyan);
+    box-shadow: 0 0 10px rgba(0, 180, 216, 0.2);
+}
+
+/* Chart Container Grid */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 35px;
+}
+
+.chart-card {
+    background: var(--navy-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    position: relative;
+}
+
+.chart-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.chart-card-header h3 {
+    font-size: 1.15rem;
+    color: var(--text-heading);
+}
+
+.chart-container {
+    position: relative;
+    height: 280px;
+    width: 100%;
+}
+
+/* Observations Section */
+.table-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.search-input {
+    background: rgba(4, 18, 26, 0.8);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-heading);
+    padding: 9px 15px;
+    font-size: 0.9rem;
+    width: 260px;
+    outline: none;
+}
+
+.search-input:focus {
+    border-color: var(--ocean-cyan);
+}
+
+/* Responsive Dashboard */
+@media (max-width: 1024px) {
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+}

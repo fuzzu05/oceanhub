@@ -1,0 +1,18 @@
+{
+  "name": "oceanhub",
+  "version": "1.0.0",
+  "description": "Unified Oceanographic, Fisheries & Molecular Biodiversity Intelligence Platform",
+  "scripts": {
+    "start": "cd backend && npm start",
+    "dev": "cd backend && npm run dev",
+    "init-db": "node database/init-db.js"
+  },
+  "keywords": [
+    "ocean",
+    "biodiversity",
+    "fisheries",
+    "hackathon"
+  ],
+  "author": "",
+  "license": "ISC"
+}

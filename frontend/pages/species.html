@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marine Species Catalog | Ocean Insight</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .species-card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .species-item-card {
+            background: var(--navy-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            transition: var(--transition);
+        }
+
+        .species-item-card:hover {
+            border-color: var(--ocean-cyan);
+            transform: translateY(-4px);
+        }
+
+        @media (max-width: 1024px) {
+            .species-card-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 650px) {
+            .species-card-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🌊</div>
+                Ocean <span>Insight</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="ocean.html">Ocean</a></li>
+                <li><a href="fisheries.html">Fisheries</a></li>
+                <li><a href="biodiversity.html">Biodiversity</a></li>
+                <li><a href="map.html">Map</a></li>
+                <li><a href="ai-assistant.html">AI Insights</a></li>
+                <li><a href="map.html" class="nav-cta">Explore Map</a></li>
+            </ul>
+
+            <button class="mobile-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ================= SPECIES CONTENT ================= -->
+    <main class="section">
+        <div class="container">
+            
+            <div class="section-header">
+                <div class="badge">Species Taxon Directory</div>
+                <h2 class="section-title">Cataloged Marine Species</h2>
+                <p class="section-subtitle">Comprehensive taxonomy database of marine organisms recorded across Indian Ocean stations.</p>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="card" style="margin-bottom: 30px; padding: 20px;">
+                <input type="text" id="catalogSearch" class="search-input" style="width: 100%; max-width: 450px;" placeholder="Search species by common or scientific name..." onkeyup="searchSpeciesCatalog()">
+            </div>
+
+            <!-- Species Grid -->
+            <div class="species-card-grid" id="catalogGrid">
+                <!-- Dynamically populated by species.js -->
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <div>&copy; 2026 Ocean Insight | Smart India Hackathon Prototype</div>
+                <div>Marine Taxon Catalog</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/species.js"></script>
+</body>
+</html>
